@@ -3,11 +3,15 @@ class Solution:
         count={}
         for num in nums:
             count[num]=count.get(num,0)+1
-        arr=[]
+        buckets=[[] for _ in range(len(nums)+1)]
         for num,cnt in count.items():
-            arr.append([cnt,num])
-        arr.sort()
+            buckets[cnt].append(num)
         res=[]
-        while len(res)<k:
-            res.append(arr.pop()[1])
-        return res            
+        for i in range(len(buckets)-1,0,-1):
+            for num in buckets[i]:
+                res.append(num)
+                if len(res)==k:
+                    return res
+
+        
+        
